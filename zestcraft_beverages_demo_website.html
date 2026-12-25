@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZestCraft Beverages — Craft Refreshment for Every Shelf</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            950: '#091f16',
+                            900: '#0f2f22',
+                            800: '#164231',
+                            700: '#1f5741',
+                            600: '#2b7054',
+                            100: '#dff2ea',
+                            50: '#f1f9f5',
+                        },
+                        cream: {
+                            50: '#fffdf9',
+                            100: '#faf6ee',
+                            200: '#f2eadb',
+                            300: '#e5d8c0',
+                        },
+                        citrus: {
+                            600: '#d9531e',
+                            500: '#f26a21',
+                            400: '#fb8c3c',
+                            300: '#fdb06e',
+                            100: '#ffedd9',
+                        },
+                        charcoal: '#1c2220',
+                    },
+                    boxShadow: {
+                        'soft': '0 12px 32px -12px rgba(15, 47, 34, 0.12)',
+                        'card': '0 18px 40px -18px rgba(15, 47, 34, 0.16)',
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        /* Subtle float animation for hero beverage cans/bottles */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+        @keyframes floatSlowAlt {
+            0%, 100% { transform: translateY(0px) rotate(3deg); }
+            50% { transform: translateY(-12px) rotate(0deg); }
+        }
+        .animate-float { animation: floatSlow 5.5s ease-in-out infinite; }
+        .animate-float-alt { animation: floatSlowAlt 6.2s ease-in-out infinite; }
+
+        /* Scroll reveal classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle grain overlay for premium craft feel */
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(15, 47, 34, 0.07) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Animated video progress bar for reel preview modal */
+        @keyframes reelProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        .reel-progress-playing {
+            animation: reelProgress 12s linear infinite;
+        }
+        .reel-progress-paused {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-charcoal font-sans antialiased selection:bg-citrus-500 selection:text-white">
+
+    <!-- 1. STICKY NAVIGATION BAR -->
+    <header id="navbar" class="sticky top-0 z-50 w-full transition-all duration-300 bg-cream-50/90 backdrop-blur-md border-b border-cream-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Wordmark & SVG Icon -->
+                <a href="#top" class="flex items-center gap-2.5 group">
+                    <span class="w-10 h-10 rounded-xl bg-forest-900 flex items-center justify-center shadow-sm group-hover:bg-citrus-500 transition-colors">
+                        <svg class="w-6 h-6 text-cream-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7Z"/>
+                            <circle cx="12" cy="9" r="2.5" fill="currentColor" stroke="none"/>
+                        </svg>
+                    </span>
+                    <div class="leading-none">
+                        <span class="block font-display font-extrabold text-xl tracking-tight text-forest-900">ZestCraft</span>
+                        <span class="block text-[10px] font-semibold tracking-[0.2em] uppercase text-citrus-600 mt-0.5">Beverages</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-forest-900/80">
+                    <a href="#range" class="hover:text-citrus-600 transition-colors">Drink Range</a>
+                    <a href="#story" class="hover:text-citrus-600 transition-colors">Our Story</a>
+                    <a href="#gallery" class="hover:text-citrus-600 transition-colors">Media Gallery</a>
+                    <a href="#wholesale" class="hover:text-citrus-600 transition-colors">Wholesale</a>
+                </nav>
+
+                <!-- Desktop CTA + Mobile Hamburger -->
+                <div class="flex items-center gap-3">
+                    <a href="#wholesale" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-forest-900 text-cream-50 text-sm font-semibold hover:bg-citrus-500 transition-all shadow-sm hover:shadow-md">
+                        Partner With Us
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                        </svg>
+                    </a>
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl border border-cream-300 text-forest-900 hover:bg-cream-100 transition-colors">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream-50 border-t border-cream-200 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <a href="#range" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-forest-900 hover:bg-cream-100">Drink Range</a>
+            <a href="#story" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-forest-900 hover:bg-cream-100">Our Story</a>
+            <a href="#gallery" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-forest-900 hover:bg-cream-100">Media Gallery</a>
+            <a href="#wholesale" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-forest-900 hover:bg-cream-100">Wholesale</a>
+            <a href="#wholesale" class="mobile-nav-link block mt-2 px-4 py-3 rounded-xl text-center text-sm font-semibold bg-forest-900 text-cream-50 hover:bg-citrus-500 transition-colors">Partner With Us</a>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- 2. HERO SECTION -->
+        <section class="relative overflow-hidden bg-forest-900 text-cream-50">
+            <!-- Rich botanical & citrus ambient gradients -->
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(242,106,33,0.32),transparent_42%),radial-gradient(circle_at_15%_85%,rgba(43,112,84,0.55),transparent_50%)] pointer-events-none"></div>
+            <div class="absolute inset-0 opacity-10 bg-grid-pattern pointer-events-none"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    <!-- Left Copy -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream-50/10 border border-cream-50/20 text-xs font-semibold tracking-wide text-citrus-300">
+                            <span class="w-2 h-2 rounded-full bg-citrus-400 animate-pulse"></span>
+                            Trade &amp; Retail Distribution 2026
+                        </div>
+
+                        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight">
+                            Refreshment Crafted for <span class="text-citrus-400">Every Shelf.</span>
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-cream-100/80 max-w-xl leading-relaxed">
+                            Small-batch sparkling botanicals, cold-pressed tonics, and zero-sugar craft sodas designed to command attention in modern retail, specialty cafés, and hospitality lounges across India.
+                        </p>
+
+                        <!-- Dual CTAs -->
+                        <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+                            <a href="#range" class="inline-flex justify-center items-center gap-2 px-7 py-3.5 rounded-full bg-citrus-500 text-white font-semibold text-sm hover:bg-citrus-600 transition-all shadow-lg hover:-translate-y-0.5">
+                                Explore Range
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </a>
+                            <a href="#wholesale" class="inline-flex justify-center items-center gap-2 px-7 py-3.5 rounded-full bg-cream-50/10 border border-cream-50/25 text-cream-50 font-semibold text-sm hover:bg-cream-50/20 transition-all">
+                                Distributor Enquiry
+                            </a>
+                        </div>
+
+                        <!-- Quick Trade Highlights -->
+                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-cream-50/15 max-w-lg">
+                            <div>
+                                <p class="font-display font-bold text-2xl text-cream-50">6</p>
+                                <p class="text-xs text-cream-100/70">Core SKUs</p>
+                            </div>
+                            <div>
+                                <p class="font-display font-bold text-2xl text-cream-50">28–35%</p>
+                                <p class="text-xs text-cream-100/70">Retail Margin</p>
+                            </div>
+                            <div>
+                                <p class="font-display font-bold text-2xl text-cream-50">9 mo</p>
+                                <p class="text-xs text-cream-100/70">Shelf Stability</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Illustrated Beverage Showcase (Zero broken images) -->
+                    <div class="lg:col-span-6 flex justify-center items-center relative min-h-[360px] sm:min-h-[430px]">
+                        <!-- Glow Circle -->
+                        <div class="w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gradient-to-tr from-citrus-500/30 via-amber-400/20 to-emerald-400/20 blur-2xl absolute"></div>
+
+                        <!-- Trio of Sleek SVG Beverage Cans & Glass Bottle -->
+                        <div class="relative flex items-end justify-center gap-4 sm:gap-6 z-10">
+                            <!-- Left Can: Hibiscus & Mint -->
+                            <div class="animate-float -mb-2 w-24 sm:w-28 drop-shadow-2xl">
+                                <svg viewBox="0 0 120 220" class="w-full h-auto" aria-label="Hibiscus & Mint Cooler Can">
+                                    <defs>
+                                        <linearGradient id="canHib" x1="0" y1="0" x2="1" y2="0">
+                                            <stop offset="0%" stop-color="#8b1d41"/>
+                                            <stop offset="35%" stop-color="#d63a6c"/>
+                                            <stop offset="70%" stop-color="#b52453"/>
+                                            <stop offset="100%" stop-color="#6e1331"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- Top Rim -->
+                                    <rect x="20" y="10" width="80" height="10" rx="5" fill="#d8dee0"/>
+                                    <path d="M14 28 Q60 18 106 28 L106 196 Q60 206 14 196 Z" fill="url(#canHib)"/>
+                                    <!-- Bottom Rim -->
+                                    <ellipse cx="60" cy="196" rx="46" ry="8" fill="#cbd5d8"/>
+                                    <!-- Label Band -->
+                                    <rect x="14" y="68" width="92" height="88" fill="#fffdf9" opacity="0.96"/>
+                                    <circle cx="60" cy="96" r="14" fill="#d63a6c" opacity="0.2"/>
+                                    <text x="60" y="99" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="11" fill="#0f2f22">ZestCraft</text>
+                                    <text x="60" y="118" text-anchor="middle" font-family="Inter" font-weight="700" font-size="10" fill="#b52453">HIBISCUS</text>
+                                    <text x="60" y="131" text-anchor="middle" font-family="Inter" font-weight="600" font-size="8.5" fill="#1f5741">&amp; MINT</text>
+                                    <text x="60" y="147" text-anchor="middle" font-family="Inter" font-weight="500" font-size="7" fill="#6b7280">250ML • SPARKLING</text>
+                                    <!-- Shine -->
+                                    <rect x="26" y="26" width="10" height="168" fill="#ffffff" opacity="0.18"/>
+                                </svg>
+                            </div>
+
+                            <!-- Center Hero Bottle: Yuzu & Ginger Fizz -->
+                            <div class="w-28 sm:w-36 drop-shadow-2xl z-20">
+                                <svg viewBox="0 0 130 280" class="w-full h-auto" aria-label="Yuzu & Ginger Fizz Glass Bottle">
+                                    <defs>
+                                        <linearGradient id="glassYuzu" x1="0" y1="0" x2="1" y2="0">
+                                            <stop offset="0%" stop-color="#c44d15"/>
+                                            <stop offset="30%" stop-color="#f9922c"/>
+                                            <stop offset="68%" stop-color="#f26a21"/>
+                                            <stop offset="100%" stop-color="#9e390b"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- Cap -->
+                                    <rect x="46" y="8" width="38" height="14" rx="3" fill="#0f2f22"/>
+                                    <rect x="44" y="20" width="42" height="5" rx="2" fill="#1f5741"/>
+                                    <!-- Neck -->
+                                    <path d="M47 25 L83 25 L87 95 C95 110 112 125 112 152 L112 246 C112 260 100 268 65 268 C30 268 18 260 18 246 L18 152 C18 125 35 110 43 95 Z" fill="url(#glassYuzu)"/>
+                                    <!-- Neck Band -->
+                                    <rect x="45" y="55" width="40" height="16" fill="#fffdf9"/>
+                                    <text x="65" y="66" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="6.5" fill="#0f2f22">CRAFT BREW</text>
+                                    <!-- Main Label -->
+                                    <rect x="18" y="148" width="94" height="86" rx="4" fill="#fffdf9"/>
+                                    <rect x="23" y="153" width="84" height="76" rx="3" fill="none" stroke="#f26a21" stroke-width="1.2"/>
+                                    <text x="65" y="176" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="12.5" fill="#0f2f22">ZestCraft</text>
+                                    <text x="65" y="196" text-anchor="middle" font-family="Inter" font-weight="800" font-size="11" fill="#d9531e">YUZU &amp; GINGER</text>
+                                    <text x="65" y="209" text-anchor="middle" font-family="Inter" font-weight="600" font-size="8" fill="#1f5741">BOTANICAL FIZZ</text>
+                                    <text x="65" y="223" text-anchor="middle" font-family="Inter" font-weight="500" font-size="6.8" fill="#6b7280">330ML GLASS BOTTLE</text>
+                                    <!-- Glass Reflection -->
+                                    <path d="M32 145 C32 125 46 112 50 96 L52 28" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.28" fill="none"/>
+                                </svg>
+                            </div>
+
+                            <!-- Right Can: Cucumber Basil Tonic -->
+                            <div class="animate-float-alt -mb-2 w-24 sm:w-28 drop-shadow-2xl">
+                                <svg viewBox="0 0 120 220" class="w-full h-auto" aria-label="Cucumber Basil Tonic Can">
+                                    <defs>
+                                        <linearGradient id="canCuc" x1="0" y1="0" x2="1" y2="0">
+                                            <stop offset="0%" stop-color="#144a35"/>
+                                            <stop offset="35%" stop-color="#3ca374"/>
+                                            <stop offset="70%" stop-color="#227550"/>
+                                            <stop offset="100%" stop-color="#0f3828"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect x="20" y="10" width="80" height="10" rx="5" fill="#d8dee0"/>
+                                    <path d="M14 28 Q60 18 106 28 L106 196 Q60 206 14 196 Z" fill="url(#canCuc)"/>
+                                    <ellipse cx="60" cy="196" rx="46" ry="8" fill="#cbd5d8"/>
+                                    <rect x="14" y="68" width="92" height="88" fill="#fffdf9" opacity="0.96"/>
+                                    <circle cx="60" cy="96" r="14" fill="#3ca374" opacity="0.2"/>
+                                    <text x="60" y="99" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="11" fill="#0f2f22">ZestCraft</text>
+                                    <text x="60" y="118" text-anchor="middle" font-family="Inter" font-weight="700" font-size="9.5" fill="#1f5741">CUCUMBER</text>
+                                    <text x="60" y="131" text-anchor="middle" font-family="Inter" font-weight="600" font-size="8.5" fill="#3ca374">BASIL TONIC</text>
+                                    <text x="60" y="147" text-anchor="middle" font-family="Inter" font-weight="500" font-size="7" fill="#6b7280">250ML • ZERO SUGAR</text>
+                                    <rect x="26" y="26" width="10" height="168" fill="#ffffff" opacity="0.18"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Floating Retail Badge -->
+                        <div class="hidden sm:flex items-center gap-3 absolute -bottom-2 right-2 lg:right-6 bg-cream-50 text-forest-900 px-4 py-3 rounded-2xl shadow-card border border-cream-200 z-30">
+                            <span class="w-9 h-9 rounded-full bg-forest-100 flex items-center justify-center text-forest-700 font-bold text-sm">
+                                ★
+                            </span>
+                            <div>
+                                <p class="text-xs font-bold leading-tight">450+ Retail Shelves</p>
+                                <p class="text-[11px] text-charcoal/70">Pan-India cold-chain ready</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. DRINK RANGE & FLAVOURS SECTION -->
+        <section id="range" class="py-20 lg:py-24 bg-cream-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Header -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+                    <div>
+                        <span class="text-xs font-bold tracking-[0.2em] uppercase text-citrus-600">Our Portfolio</span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-forest-900 mt-2">
+                            Drink Range &amp; Flavours
+                        </h2>
+                        <p class="text-charcoal/75 mt-2 max-w-xl">
+                            Vibrant flavours formulated with real botanical extracts, balanced carbonation, and shelf-ready packaging built for fast retail turnover.
+                        </p>
+                    </div>
+
+                    <!-- Filter Tabs -->
+                    <div id="filter-tabs" class="flex flex-wrap gap-2">
+                        <button data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-forest-900 text-cream-50 shadow-sm">
+                            All (6)
+                        </button>
+                        <button data-filter="sparkling" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-cream-100 text-forest-900 hover:bg-cream-200">
+                            Sparkling Botanicals
+                        </button>
+                        <button data-filter="tonic" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-cream-100 text-forest-900 hover:bg-cream-200">
+                            Cold-Pressed Tonics
+                        </button>
+                        <button data-filter="zero" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-cream-100 text-forest-900 hover:bg-cream-200">
+                            Zero Sugar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Product Grid -->
+                <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                    <!-- Populated via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. COMPANY STORY & VALUES SECTION -->
+        <section id="story" class="py-20 lg:py-24 bg-cream-100 border-y border-cream-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-12 items-center reveal">
+                    <!-- Left Story Column -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="text-xs font-bold tracking-[0.2em] uppercase text-citrus-600">Our Heritage</span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-forest-900 leading-tight">
+                            Brewed with Purpose Since 2021
+                        </h2>
+                        <p class="text-charcoal/80 leading-relaxed">
+                            ZestCraft started in a small botanical lab with a simple conviction: everyday sparkling drinks shouldn’t rely on artificial syrups or dull flavour profiles. We partner directly with Indian citrus growers, spice farms, and sustainable glass recyclers to craft drinks retailers are proud to place at eye level.
+                        </p>
+                        <p class="text-charcoal/80 leading-relaxed">
+                            From boutique cafés to modern supermarket chains, our dedicated trade logistics team ensures every case arrives chilled, crisp, and backed by point-of-sale display support.
+                        </p>
+
+                        <!-- Distributor Stats -->
+                        <div class="grid grid-cols-3 gap-4 pt-4">
+                            <div class="bg-cream-50 rounded-2xl p-4 border border-cream-200 shadow-sm">
+                                <p class="font-display font-extrabold text-2xl sm:text-3xl text-forest-900">450+</p>
+                                <p class="text-xs font-medium text-charcoal/70 mt-1">Retail Outlets</p>
+                            </div>
+                            <div class="bg-cream-50 rounded-2xl p-4 border border-cream-200 shadow-sm">
+                                <p class="font-display font-extrabold text-2xl sm:text-3xl text-forest-900">12+</p>
+                                <p class="text-xs font-medium text-charcoal/70 mt-1">Major Cities</p>
+                            </div>
+                            <div class="bg-cream-50 rounded-2xl p-4 border border-cream-200 shadow-sm">
+                                <p class="font-display font-extrabold text-2xl sm:text-3xl text-citrus-600">98%</p>
+                                <p class="text-xs font-medium text-charcoal/70 mt-1">On-Time Fulfilment</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Core Values Grid -->
+                    <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+                        <div class="bg-cream-50 rounded-3xl p-6 border border-cream-200 shadow-soft hover:-translate-y-1 transition-transform">
+                            <div class="w-12 h-12 rounded-2xl bg-forest-100 text-forest-800 flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-9h-1M4.34 12h-1m14.14-5.66l-.7.7M6.22 17.78l-.7.7m12.96 0l-.7-.7M6.22 6.22l-.7-.7M12 8a4 4 0 100 8 4 4 0 000-8z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-forest-900">100% Natural Botanicals</h3>
+                            <p class="text-sm text-charcoal/75 mt-2 leading-relaxed">
+                                Real cold-pressed juices, steeped ginger root, hibiscus petals, and citrus oils—zero artificial colours or preservatives.
+                            </p>
+                        </div>
+
+                        <div class="bg-cream-50 rounded-3xl p-6 border border-cream-200 shadow-soft hover:-translate-y-1 transition-transform">
+                            <div class="w-12 h-12 rounded-2xl bg-citrus-100 text-citrus-600 flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-forest-900">Sustainable Packaging</h3>
+                            <p class="text-sm text-charcoal/75 mt-2 leading-relaxed">
+                                Infinitely recyclable aluminium cans and returnable glass bottles packed in plastic-free FSC-certified kraft cases.
+                            </p>
+                        </div>
+
+                        <div class="bg-cream-50 rounded-3xl p-6 border border-cream-200 shadow-soft hover:-translate-y-1 transition-transform">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-forest-900">High Retail Margins</h3>
+                            <p class="text-sm text-charcoal/75 mt-2 leading-relaxed">
+                                Tiered distributor slabs with 28–35% partner margins, flexible MOQs, and complimentary shelf talkers and chiller decals.
+                            </p>
+                        </div>
+
+                        <div class="bg-cream-50 rounded-3xl p-6 border border-cream-200 shadow-soft hover:-translate-y-1 transition-transform">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-forest-900">Reliable Pan-India Supply</h3>
+                            <p class="text-sm text-charcoal/75 mt-2 leading-relaxed">
+                                Regional warehousing hubs in Ahmedabad, Mumbai, Bengaluru, and Delhi-NCR enabling 48-hour dispatch on repeat orders.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PHOTOS & VIDEOS SHOWCASE (MEDIA GALLERY) -->
+        <section id="gallery" class="py-20 lg:py-24 bg-cream-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+                    <div>
+                        <span class="text-xs font-bold tracking-[0.2em] uppercase text-citrus-600">Media Gallery</span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-forest-900 mt-2">
+                            Built to Stand Out on Every Shelf
+                        </h2>
+                        <p class="text-charcoal/75 mt-2 max-w-xl">
+                            Preview how ZestCraft looks in specialty cafés, retail chillers, and tasting events.
+                        </p>
+                    </div>
+                    <button id="open-reel-btn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-forest-900 text-forest-900 text-sm font-semibold hover:bg-forest-900 hover:text-cream-50 transition-colors self-start sm:self-auto">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        Watch Brand Reel
+                    </button>
+                </div>
+
+                <!-- Interactive Bento Gallery Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-5 reveal">
+                    <!-- Featured Video Card -->
+                    <div id="video-card-trigger" class="md:col-span-7 group relative rounded-3xl overflow-hidden bg-gradient-to-br from-forest-900 via-forest-800 to-emerald-900 p-8 min-h-[300px] sm:min-h-[340px] flex flex-col justify-between cursor-pointer shadow-card">
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_75%_30%,rgba(242,106,33,0.45),transparent_55%)] group-hover:scale-105 transition-transform duration-700"></div>
+                        <div class="relative flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-cream-50/15 text-cream-50 text-xs font-semibold backdrop-blur-sm">Brand Film • 0:45</span>
+                            <span class="text-xs text-cream-100/70">Click to preview reel</span>
+                        </div>
+                        <!-- Play Button Center -->
+                        <div class="relative my-6 flex items-center justify-center">
+                            <div class="w-20 h-20 rounded-full bg-citrus-500 text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                                <svg class="w-8 h-8 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <h3 class="font-display font-bold text-2xl text-cream-50">From Botanical Lab to Chilled Glass</h3>
+                            <p class="text-sm text-cream-100/80 mt-1">Behind the scenes of our small-batch carbonation and retail launch events.</p>
+                        </div>
+                    </div>
+
+                    <!-- Lifestyle Card 1: Café Pour -->
+                    <div class="md:col-span-5 rounded-3xl overflow-hidden bg-gradient-to-br from-citrus-500 to-amber-500 p-7 min-h-[300px] sm:min-h-[340px] flex flex-col justify-between text-white shadow-soft group">
+                        <div class="flex justify-between items-start">
+                            <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-semibold backdrop-blur-sm">Café &amp; HoReCa</span>
+                            <span class="text-2xl group-hover:rotate-12 transition-transform">🍹</span>
+                        </div>
+                        <!-- Stylized Glass Illustration -->
+                        <div class="flex justify-center py-2">
+                            <svg class="w-28 h-28 drop-shadow-lg group-hover:-translate-y-1 transition-transform" viewBox="0 0 120 120">
+                                <path d="M35 28 L85 28 L77 104 Q60 112 43 104 Z" fill="#fffdf9" opacity="0.9"/>
+                                <path d="M38 48 L82 48 L76 101 Q60 107 44 101 Z" fill="#f26a21" opacity="0.85"/>
+                                <rect x="46" y="58" width="16" height="16" rx="3" fill="#fff" opacity="0.55" transform="rotate(14 54 66)"/>
+                                <rect x="61" y="70" width="14" height="14" rx="3" fill="#fff" opacity="0.45" transform="rotate(-10 68 77)"/>
+                                <circle cx="84" cy="28" r="14" fill="#fde047" stroke="#f59e0b" stroke-width="2.5"/>
+                                <line x1="56" y1="10" x2="66" y2="95" stroke="#0f2f22" stroke-width="3.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-xl">Signature Serve Perfection</h3>
+                            <p class="text-sm text-white/90 mt-1">Effortless mixers and standalone refreshers crafted for high-margin café menus.</p>
+                        </div>
+                    </div>
+
+                    <!-- Lifestyle Card 2: Retail Chiller Display -->
+                    <div class="md:col-span-4 rounded-3xl bg-forest-50 border border-forest-100 p-6 flex flex-col justify-between min-h-[220px] hover:border-forest-600/30 transition-colors">
+                        <span class="self-start px-3 py-1 rounded-full bg-forest-100 text-forest-800 text-xs font-semibold">Modern Retail</span>
+                        <div class="my-4 flex items-center gap-2">
+                            <span class="h-14 flex-1 rounded-xl bg-citrus-500 shadow-sm"></span>
+                            <span class="h-14 flex-1 rounded-xl bg-rose-600 shadow-sm"></span>
+                            <span class="h-14 flex-1 rounded-xl bg-emerald-700 shadow-sm"></span>
+                            <span class="h-14 flex-1 rounded-xl bg-amber-400 shadow-sm"></span>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-forest-900">High-Contrast Shelf Blocking</h3>
+                            <p class="text-xs text-charcoal/75 mt-1">Bold colour-coded cans drive instant grab-and-go discovery.</p>
+                        </div>
+                    </div>
+
+                    <!-- Lifestyle Card 3: Case Packaging -->
+                    <div class="md:col-span-4 rounded-3xl bg-cream-100 border border-cream-200 p-6 flex flex-col justify-between min-h-[220px] hover:border-citrus-400/50 transition-colors">
+                        <span class="self-start px-3 py-1 rounded-full bg-citrus-100 text-citrus-600 text-xs font-semibold">Wholesale Ready</span>
+                        <div class="my-4 flex items-center justify-center">
+                            <div class="px-5 py-3 rounded-2xl border-2 border-dashed border-forest-700/30 bg-cream-50 text-center">
+                                <p class="font-display font-extrabold text-xl text-forest-900">Case of 24</p>
+                                <p class="text-[11px] text-charcoal/70 uppercase tracking-wider">250ml Cans / 330ml Glass</p>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-forest-900">Stackable Kraft Cartons</h3>
+                            <p class="text-xs text-charcoal/75 mt-1">Zero plastic shrink-wrap, engineered for safe regional transit.</p>
+                        </div>
+                    </div>
+
+                    <!-- Lifestyle Card 4: Tasting Events -->
+                    <div class="md:col-span-4 rounded-3xl bg-forest-900 text-cream-50 p-6 flex flex-col justify-between min-h-[220px]">
+                        <span class="self-start px-3 py-1 rounded-full bg-cream-50/15 text-cream-50 text-xs font-semibold">Pop-Ups &amp; Events</span>
+                        <div class="my-4">
+                            <p class="font-display font-extrabold text-3xl text-citrus-400">35+</p>
+                            <p class="text-xs text-cream-100/75 mt-1">In-store sampling activations hosted across major metros.</p>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-lg">Co-Branded Sampling Kits</h3>
+                            <p class="text-xs text-cream-100/75 mt-1">Turnkey tasting counters available for partner supermarkets.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. DISTRIBUTOR & RETAILER WHOLESALE ENQUIRY SECTION -->
+        <section id="wholesale" class="py-20 lg:py-24 bg-forest-950 text-cream-50 relative overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_10%_20%,rgba(242,106,33,0.18),transparent_45%)] pointer-events-none"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-12 items-start reveal">
+                    <!-- Left Trade Info -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="text-xs font-bold tracking-[0.2em] uppercase text-citrus-400">Wholesale &amp; Distribution</span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight">
+                            Stock ZestCraft on Your Shelves
+                        </h2>
+                        <p class="text-cream-100/80 leading-relaxed">
+                            Fill out the trade enquiry form to receive our latest wholesale price list, MOQ tiers, and a complimentary distributor tasting box shipped to your business.
+                        </p>
+
+                        <div class="space-y-4 pt-2">
+                            <div class="flex items-start gap-3.5">
+                                <span class="w-10 h-10 rounded-xl bg-cream-50/10 flex items-center justify-center text-citrus-400 shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <p class="text-sm font-semibold">Trade Desk Email</p>
+                                    <p class="text-sm text-cream-100/75">trade@zestcraftbeverages.demo</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5">
+                                <span class="w-10 h-10 rounded-xl bg-cream-50/10 flex items-center justify-center text-citrus-400 shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <p class="text-sm font-semibold">Partner Hotline</p>
+                                    <p class="text-sm text-cream-100/75">+91 98765 43210 (Mon–Sat, 10 AM – 6 PM)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Lead-Capture Form -->
+                    <div class="lg:col-span-7 bg-cream-50 text-charcoal rounded-3xl p-6 sm:p-8 shadow-2xl">
+                        <form id="wholesale-form" novalidate class="space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="fullName" class="block text-xs font-semibold text-forest-900 mb-1.5">Full Name *</label>
+                                    <input type="text" id="fullName" required placeholder="e.g. Rohan Mehta"
+                                        class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-citrus-500/40 focus:border-citrus-500" />
+                                </div>
+                                <div>
+                                    <label for="companyName" class="block text-xs font-semibold text-forest-900 mb-1.5">Company / Store Name *</label>
+                                    <input type="text" id="companyName" required placeholder="e.g. FreshMart Retail"
+                                        class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-citrus-500/40 focus:border-citrus-500" />
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="contact" class="block text-xs font-semibold text-forest-900 mb-1.5">Email or Phone *</label>
+                                    <input type="text" id="contact" required placeholder="rohan@store.com / +91..."
+                                        class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-citrus-500/40 focus:border-citrus-500" />
+                                </div>
+                                <div>
+                                    <label for="city" class="block text-xs font-semibold text-forest-900 mb-1.5">City *</label>
+                                    <input type="text" id="city" required placeholder="e.g. Ahmedabad"
+                                        class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-citrus-500/40 focus:border-citrus-500" />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="businessType" class="block text-xs font-semibold text-forest-900 mb-1.5">Business Type *</label>
+                                <select id="businessType" required
+                                    class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-citrus-500/40 focus:border-citrus-500">
+                                    <option value="">Select your business type</option>
+                                    <option value="Distributor">Distributor</option>
+                                    <option value="Retailer">Retailer</option>
+                                    <option value="Café & HoReCa">Café &amp; HoReCa</option>
+                                    <option value="Supermarket Chain">Supermarket Chain</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-xs font-semibold text-forest-900 mb-1.5">Message / Expected Monthly Volume</label>
+                                <textarea id="message" rows="3" placeholder="Tell us about your outlets, preferred flavours, or sample request..."
+                                    class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-citrus-500/40 focus:border-citrus-500 resize-none"></textarea>
+                            </div>
+
+                            <!-- Inline Validation Error -->
+                            <p id="form-error" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5"></p>
+
+                            <button type="submit" class="w-full py-3.5 rounded-xl bg-citrus-500 text-white font-semibold text-sm hover:bg-citrus-600 transition-colors shadow-md">
+                                Request Wholesale Catalogue &amp; Sample Box
+                            </button>
+                            <p class="text-[11px] text-center text-charcoal/60">
+                                Demo form only — submitting displays an instant confirmation message locally.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 7. FOOTER -->
+    <footer class="bg-forest-950 border-t border-cream-50/10 text-cream-100/75 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-cream-50/10">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-lg bg-citrus-500 flex items-center justify-center text-white font-bold text-sm">Z</span>
+                        <span class="font-display font-extrabold text-lg text-cream-50">ZestCraft Beverages</span>
+                    </div>
+                    <p class="text-xs leading-relaxed">
+                        Crafted sparkling botanicals and cold-pressed tonics built for modern shelves and hospitality venues.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-cream-50 mb-3">Quick Links</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#range" class="hover:text-citrus-400 transition-colors">Drink Range</a></li>
+                        <li><a href="#story" class="hover:text-citrus-400 transition-colors">Our Story</a></li>
+                        <li><a href="#gallery" class="hover:text-citrus-400 transition-colors">Media Gallery</a></li>
+                        <li><a href="#wholesale" class="hover:text-citrus-400 transition-colors">Wholesale Enquiry</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-cream-50 mb-3">Trade Hubs</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li>Ahmedabad (HQ &amp; Lab)</li>
+                        <li>Mumbai • Bengaluru • Delhi-NCR</li>
+                        <li>trade@zestcraftbeverages.demo</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-cream-50 mb-3">Follow Us</h4>
+                    <div class="flex gap-2.5">
+                        <a href="#top" aria-label="Instagram" class="w-9 h-9 rounded-full bg-cream-50/10 hover:bg-citrus-500 flex items-center justify-center text-xs font-bold text-cream-50 transition-colors">IG</a>
+                        <a href="#top" aria-label="LinkedIn" class="w-9 h-9 rounded-full bg-cream-50/10 hover:bg-citrus-500 flex items-center justify-center text-xs font-bold text-cream-50 transition-colors">IN</a>
+                        <a href="#top" aria-label="YouTube" class="w-9 h-9 rounded-full bg-cream-50/10 hover:bg-citrus-500 flex items-center justify-center text-xs font-bold text-cream-50 transition-colors">YT</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-[11px] text-cream-100/55">
+                <p>&copy; 2026 ZestCraft Beverages Pvt. Ltd. All rights reserved.</p>
+                <p class="px-3 py-1 rounded-full bg-cream-50/5 border border-cream-50/10 text-citrus-300">
+                    Concept Demo Website — Fictional Brand &amp; Sample Data
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- QUICK-VIEW PRODUCT MODAL -->
+    <div id="product-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-forest-950/75 backdrop-blur-sm">
+        <div class="bg-cream-50 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-cream-200 relative">
+            <button id="close-product-modal" aria-label="Close modal" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 text-forest-900 hover:bg-citrus-500 hover:text-white flex items-center justify-center shadow-sm transition-colors">
+                ✕
+            </button>
+            <div id="modal-body" class="grid sm:grid-cols-12">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- VIDEO REEL PREVIEW MODAL -->
+    <div id="reel-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-forest-950/85 backdrop-blur-sm">
+        <div class="bg-forest-900 text-cream-50 rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-cream-50/15">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-cream-50/10">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-citrus-500 animate-pulse"></span>
+                    <span class="text-sm font-semibold">ZestCraft Brand Reel Preview</span>
+                </div>
+                <button id="close-reel-modal" class="text-cream-100/70 hover:text-white text-lg px-2">✕</button>
+            </div>
+
+            <!-- Animated Storyboard Stage -->
+            <div class="relative p-8 sm:p-10 bg-gradient-to-br from-forest-800 via-forest-900 to-citrus-600/40 min-h-[260px] flex flex-col items-center justify-center text-center">
+                <div id="reel-emoji" class="text-5xl mb-4 transition-all duration-500">🍊</div>
+                <h3 id="reel-caption" class="font-display font-bold text-2xl">Cold-Pressed Citrus &amp; Steeped Botanicals</h3>
+                <p id="reel-sub" class="text-sm text-cream-100/80 mt-2 max-w-sm">Scene 1 of 3 — Sourcing fresh yuzu, ginger root, and aromatic spices directly from farms.</p>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-1.5 bg-cream-50/20 rounded-full overflow-hidden mt-8">
+                    <div id="reel-progress" class="h-full bg-citrus-400 reel-progress-playing"></div>
+                </div>
+            </div>
+
+            <div class="px-5 py-4 flex items-center justify-between bg-forest-950/60">
+                <button id="toggle-reel-play" class="px-4 py-2 rounded-full bg-cream-50/10 hover:bg-cream-50/20 text-xs font-semibold transition-colors">
+                    Pause Preview
+                </button>
+                <a href="#wholesale" id="reel-cta" class="text-xs font-semibold text-citrus-400 hover:text-citrus-300">
+                    Request Trade Deck →
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONFIRMATION TOAST -->
+    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 max-w-sm bg-forest-900 text-cream-50 border border-citrus-400/50 rounded-2xl p-4 shadow-2xl flex items-start gap-3">
+        <span class="w-8 h-8 rounded-full bg-citrus-500 text-white flex items-center justify-center font-bold shrink-0">✓</span>
+        <div>
+            <p class="text-sm font-bold">Enquiry Received!</p>
+            <p id="toast-message" class="text-xs text-cream-100/80 mt-0.5">Our trade desk will contact you within 24 hours.</p>
+        </div>
+    </div>
+
+    <!-- APPLICATION SCRIPT -->
+    <script>
+        // Beverage Product Catalogue
+        const products = [
+            {
+                id: 'yuzu-ginger',
+                name: 'Yuzu & Ginger Fizz',
+                category: 'sparkling',
+                categoryLabel: 'Sparkling Botanical',
+                notes: 'Bright yuzu zest, crisp fiery ginger, light agave finish.',
+                packaging: '330ml Glass Bottle • Case of 24',
+                moq: 'MOQ: 5 Cases',
+                calories: '55 kcal / bottle',
+                sugar: '9g natural',
+                accent: '#f26a21',
+                accentLight: '#ffedd9',
+                badgeColor: 'text-citrus-600 bg-citrus-100',
+                ingredients: 'Carbonated Spring Water, Cold-Pressed Yuzu Juice (8%), Steeped Ginger Root Extract, Organic Agave, Ascorbic Acid.'
+            },
+            {
+                id: 'blood-orange',
+                name: 'Blood Orange Spritz',
+                category: 'sparkling',
+                categoryLabel: 'Sparkling Botanical',
+                notes: 'Juicy Sicilian-style blood orange with subtle rosemary bitters.',
+                packaging: '250ml Slim Can • Case of 24',
+                moq: 'MOQ: 5 Cases',
+                calories: '48 kcal / can',
+                sugar: '8g natural',
+                accent: '#dc4528',
+                accentLight: '#ffe8e2',
+                badgeColor: 'text-orange-700 bg-orange-100',
+                ingredients: 'Sparkling Water, Blood Orange Puree (10%), Rosemary Infusion, Gentian Root Hint, Natural Citrus Oils.'
+            },
+            {
+                id: 'hibiscus-mint',
+                name: 'Hibiscus & Mint Cooler',
+                category: 'zero',
+                categoryLabel: 'Zero Sugar',
+                notes: 'Floral hibiscus petals lifted with cool garden mint and lime.',
+                packaging: '250ml Slim Can • Case of 24',
+                moq: 'MOQ: 4 Cases',
+                calories: '12 kcal / can',
+                sugar: '0g added',
+                accent: '#c22f61',
+                accentLight: '#fce6ee',
+                badgeColor: 'text-rose-700 bg-rose-100',
+                ingredients: 'Sparkling Water, Brewed Hibiscus Flower Extract, Fresh Mint Distillate, Lime Juice, Natural Stevia Leaf.'
+            },
+            {
+                id: 'cucumber-basil',
+                name: 'Cucumber Basil Tonic',
+                category: 'tonic',
+                categoryLabel: 'Cold-Pressed Tonic',
+                notes: 'Crisp garden cucumber, sweet basil aroma, balanced quinine bite.',
+                packaging: '250ml Slim Can • Case of 24',
+                moq: 'MOQ: 5 Cases',
+                calories: '18 kcal / can',
+                sugar: '0g added',
+                accent: '#237550',
+                accentLight: '#dff2ea',
+                badgeColor: 'text-emerald-800 bg-emerald-100',
+                ingredients: 'Sparkling Water, Cold-Pressed Cucumber Juice, Sweet Basil Extract, Natural Quinine, Himalayan Salt Pinch.'
+            },
+            {
+                id: 'mango-chilli',
+                name: 'Mango Chilli Spark',
+                category: 'tonic',
+                categoryLabel: 'Cold-Pressed Tonic',
+                notes: 'Alphonso mango sweetness finished with a warm bird’s-eye chilli kick.',
+                packaging: '330ml Glass Bottle • Case of 24',
+                moq: 'MOQ: 6 Cases',
+                calories: '62 kcal / bottle',
+                sugar: '11g natural',
+                accent: '#e09112',
+                accentLight: '#fef3d6',
+                badgeColor: 'text-amber-800 bg-amber-100',
+                ingredients: 'Carbonated Water, Alphonso Mango Juice (12%), Red Chilli Tincture, Lime Zest, Cane Sugar (Unrefined).'
+            },
+            {
+                id: 'craft-cola',
+                name: 'Classic Craft Cola',
+                category: 'zero',
+                categoryLabel: 'Zero Sugar',
+                notes: 'Warm cinnamon, cardamom, vanilla bean, and real kola nut spice.',
+                packaging: '250ml Slim Can • Case of 24',
+                moq: 'MOQ: 4 Cases',
+                calories: '10 kcal / can',
+                sugar: '0g added',
+                accent: '#3e2723',
+                accentLight: '#efe6e4',
+                badgeColor: 'text-stone-800 bg-stone-200',
+                ingredients: 'Sparkling Water, Kola Nut Extract, Cinnamon & Cardamom Infusion, Vanilla Bean, Lemon Oil, Monk Fruit.'
+            }
+        ];
+
+        // Generate crisp SVG mockup for product card or modal
+        function createProductSvg(p, heightClass = 'h-40') {
+            return `
+                <svg viewBox="0 0 120 175" class="${heightClass} w-auto mx-auto drop-shadow-lg transition-transform duration-300 group-hover:-translate-y-1.5" aria-label="${p.name}">
+                    <rect x="28" y="8" width="64" height="8" rx="4" fill="#d8dee0"/>
+                    <path d="M22 22 Q60 14 98 22 L98 156 Q60 164 22 156 Z" fill="${p.accent}"/>
+                    <ellipse cx="60" cy="156" rx="38" ry="6" fill="#cbd5d8"/>
+                    <rect x="22" y="54" width="76" height="72" fill="#fffdf9" opacity="0.96"/>
+                    <circle cx="60" cy="76" r="11" fill="${p.accent}" opacity="0.18"/>
+                    <text x="60" y="79" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="9.5" fill="#0f2f22">ZestCraft</text>
+                    <text x="60" y="96" text-anchor="middle" font-family="Inter" font-weight="800" font-size="7.5" fill="${p.accent}">${p.name.split(' ')[0].toUpperCase()}</text>
+                    <text x="60" y="107" text-anchor="middle" font-family="Inter" font-weight="600" font-size="6.8" fill="#1f5741">${p.name.split(' ').slice(1).join(' ').toUpperCase()}</text>
+                    <text x="60" y="119" text-anchor="middle" font-family="Inter" font-weight="500" font-size="5.8" fill="#6b7280">${p.packaging.split('•')[0].trim().toUpperCase()}</text>
+                    <rect x="30" y="21" width="8" height="133" fill="#ffffff" opacity="0.18"/>
+                </svg>
+            `;
+        }
+
+        const productGrid = document.getElementById('product-grid');
+
+        function renderProducts(filter = 'all') {
+            const list = filter === 'all' ? products : products.filter(p => p.category === filter);
+            productGrid.innerHTML = list.map(p => `
+                <article class="group bg-white rounded-3xl border border-cream-200 overflow-hidden shadow-soft hover:shadow-card transition-all duration-300 flex flex-col">
+                    <div class="relative pt-8 pb-6 px-6 flex items-center justify-center" style="background: ${p.accentLight}">
+                        <span class="absolute top-4 left-4 px-2.5 py-1 rounded-full text-[11px] font-bold ${p.badgeColor}">
+                            ${p.categoryLabel}
+                        </span>
+                        ${createProductSvg(p)}
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <h3 class="font-display font-bold text-xl text-forest-900">${p.name}</h3>
+                        <p class="text-sm text-charcoal/75 mt-1.5 leading-relaxed flex-1">${p.notes}</p>
+                        <div class="mt-4 pt-4 border-t border-cream-200 flex items-center justify-between text-xs text-forest-900/80 font-medium">
+                            <span>${p.packaging}</span>
+                            <span class="font-bold text-citrus-600">${p.moq}</span>
+                        </div>
+                        <button onclick="openProductModal('${p.id}')" class="mt-4 w-full py-2.5 rounded-xl bg-forest-900 text-cream-50 text-xs font-semibold hover:bg-citrus-500 transition-colors">
+                            Quick View &amp; Ingredients
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Initial render
+        renderProducts('all');
+
+        // Filter button logic
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-forest-900', 'text-cream-50', 'shadow-sm');
+                    b.classList.add('bg-cream-100', 'text-forest-900');
+                });
+                btn.classList.add('bg-forest-900', 'text-cream-50', 'shadow-sm');
+                btn.classList.remove('bg-cream-100', 'text-forest-900');
+                renderProducts(btn.dataset.filter);
+            });
+        });
+
+        // Product Quick-View Modal
+        const productModal = document.getElementById('product-modal');
+        const modalBody = document.getElementById('modal-body');
+
+        window.openProductModal = function (id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+
+            modalBody.innerHTML = `
+                <div class="sm:col-span-5 p-8 flex items-center justify-center" style="background: ${p.accentLight}">
+                    ${createProductSvg(p, 'h-52')}
+                </div>
+                <div class="sm:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold ${p.badgeColor}">${p.categoryLabel}</span>
+                        <h3 class="font-display font-extrabold text-2xl text-forest-900 mt-3">${p.name}</h3>
+                        <p class="text-sm text-charcoal/80 mt-2">${p.notes}</p>
+
+                        <div class="grid grid-cols-2 gap-3 mt-5">
+                            <div class="bg-cream-100 rounded-xl p-3">
+                                <p class="text-[11px] uppercase tracking-wider text-charcoal/60 font-semibold">Calories</p>
+                                <p class="text-sm font-bold text-forest-900 mt-0.5">${p.calories}</p>
+                            </div>
+                            <div class="bg-cream-100 rounded-xl p-3">
+                                <p class="text-[11px] uppercase tracking-wider text-charcoal/60 font-semibold">Sugar</p>
+                                <p class="text-sm font-bold text-forest-900 mt-0.5">${p.sugar}</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <p class="text-xs font-bold text-forest-900 uppercase tracking-wider">Key Ingredients</p>
+                            <p class="text-xs text-charcoal/75 mt-1 leading-relaxed">${p.ingredients}</p>
+                        </div>
+
+                        <p class="text-xs font-semibold text-citrus-600 mt-4">${p.packaging} &bull; ${p.moq}</p>
+                    </div>
+
+                    <a href="#wholesale" onclick="closeProductModal()" class="mt-6 block text-center py-3 rounded-xl bg-forest-900 text-cream-50 text-sm font-semibold hover:bg-citrus-500 transition-colors">
+                        Enquire for Wholesale Pricing
+                    </a>
+                </div>
+            `;
+            productModal.classList.remove('hidden');
+        };
+
+        function closeProductModal() {
+            productModal.classList.add('hidden');
+        }
+        document.getElementById('close-product-modal').addEventListener('click', closeProductModal);
+        productModal.addEventListener('click', (e) => {
+            if (e.target === productModal) closeProductModal();
+        });
+
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const openIcon = document.getElementById('menu-icon-open');
+        const closeIcon = document.getElementById('menu-icon-close');
+
+        function toggleMobileMenu() {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            openIcon.classList.toggle('hidden', !isHidden);
+            closeIcon.classList.toggle('hidden', isHidden);
+        }
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+            });
+        });
+
+        // Video Reel Preview Modal & Storyboard Cycle
+        const reelModal = document.getElementById('reel-modal');
+        const reelEmoji = document.getElementById('reel-emoji');
+        const reelCaption = document.getElementById('reel-caption');
+        const reelSub = document.getElementById('reel-sub');
+        const reelProgress = document.getElementById('reel-progress');
+        const toggleReelBtn = document.getElementById('toggle-reel-play');
+
+        const reelScenes = [
+            { emoji: '🍊', title: 'Cold-Pressed Citrus & Steeped Botanicals', sub: 'Scene 1 of 3 — Sourcing fresh yuzu, ginger root, and aromatic spices directly from farms.' },
+            { emoji: '🧊', title: 'Crisp Small-Batch Carbonation', sub: 'Scene 2 of 3 — Triple-filtered water balanced for lively effervescence over ice.' },
+            { emoji: '🏪', title: 'Ready for Modern Retail Shelves', sub: 'Scene 3 of 3 — Eye-catching cans and bottles delivered nationwide in plastic-free cases.' }
+        ];
+        let reelIndex = 0;
+        let reelInterval = null;
+        let reelPlaying = true;
+
+        function startReelCycle() {
+            clearInterval(reelInterval);
+            reelInterval = setInterval(() => {
+                reelIndex = (reelIndex + 1) % reelScenes.length;
+                reelEmoji.textContent = reelScenes[reelIndex].emoji;
+                reelCaption.textContent = reelScenes[reelIndex].title;
+                reelSub.textContent = reelScenes[reelIndex].sub;
+            }, 4000);
+        }
+
+        function openReelModal() {
+            reelModal.classList.remove('hidden');
+            reelPlaying = true;
+            reelProgress.classList.remove('reel-progress-paused');
+            toggleReelBtn.textContent = 'Pause Preview';
+            startReelCycle();
+        }
+        function closeReelModal() {
+            reelModal.classList.add('hidden');
+            clearInterval(reelInterval);
+        }
+
+        document.getElementById('video-card-trigger').addEventListener('click', openReelModal);
+        document.getElementById('open-reel-btn').addEventListener('click', openReelModal);
+        document.getElementById('close-reel-modal').addEventListener('click', closeReelModal);
+        document.getElementById('reel-cta').addEventListener('click', closeReelModal);
+        reelModal.addEventListener('click', (e) => {
+            if (e.target === reelModal) closeReelModal();
+        });
+
+        toggleReelBtn.addEventListener('click', () => {
+            reelPlaying = !reelPlaying;
+            if (reelPlaying) {
+                reelProgress.classList.remove('reel-progress-paused');
+                toggleReelBtn.textContent = 'Pause Preview';
+                startReelCycle();
+            } else {
+                reelProgress.classList.add('reel-progress-paused');
+                toggleReelBtn.textContent = 'Resume Preview';
+                clearInterval(reelInterval);
+            }
+        });
+
+        // Wholesale Enquiry Form Validation & Instant Toast
+        const form = document.getElementById('wholesale-form');
+        const formError = document.getElementById('form-error');
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-message');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fullName = document.getElementById('fullName').value.trim();
+            const companyName = document.getElementById('companyName').value.trim();
+            const contact = document.getElementById('contact').value.trim();
+            const city = document.getElementById('city').value.trim();
+            const businessType = document.getElementById('businessType').value;
+
+            if (!fullName || !companyName || !contact || !city || !businessType) {
+                formError.textContent = 'Please complete all required fields marked with * before submitting.';
+                formError.classList.remove('hidden');
+                return;
+            }
+
+            formError.classList.add('hidden');
+            toastMsg.textContent = `Thanks, ${fullName}! Our trade desk will share the ${businessType} catalogue for ${companyName} shortly.`;
+            toast.classList.remove('hidden');
+            form.reset();
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 5000);
+        });
+
+        // Smooth Scroll Reveal Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
